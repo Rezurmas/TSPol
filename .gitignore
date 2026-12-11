@@ -1,0 +1,24 @@
+# srodowisko i cache
+.venv/
+__pycache__/
+.pytest_cache/
+.playwright-mcp/
+undefined/
+
+# modele (pobiera pobierz_modele.py; Whisper pobiera sie sam)
+models/
+
+# prywatne materialy testowe i wyniki
+przyklady/
+*.srt
+*.txt
+!requirements.txt
+*.mov
+*.MOV
+*.mp4
+*.m4a
+*.wav
+!ui/fonts/OFL.txt
+tests/golden/
+HANDOFF.md
+PLAN.md

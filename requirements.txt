@@ -1,0 +1,8 @@
+faster-whisper
+nvidia-cublas-cu12
+nvidia-cudnn-cu12
+sherpa-onnx
+numpy
+soundfile
+pywebview
+pytest
