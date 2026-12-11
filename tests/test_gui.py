@@ -174,6 +174,25 @@ def test_upload_copy_is_removed_and_results_do_not_collide(tmp_path, monkeypatch
     assert (tmp_path / "plain.mp4").exists() and local.out is None       # pliki z dysku nigdy nie sa kasowane
 
 
+def test_dotdot_path_through_uploads_is_not_treated_as_upload(tmp_path, monkeypatch):
+    monkeypatch.setattr(gui, "UPLOADS", tmp_path / "up")
+    monkeypatch.setattr(gui, "RESULTS", tmp_path / "res")
+    (gui.UPLOADS / "abc12345").mkdir(parents=True)
+    victim = tmp_path / "moje" / "wazne"
+    victim.mkdir(parents=True)
+    f = victim / "film.mp4"
+    f.write_bytes(b"x")
+    sneaky = gui.UPLOADS / "abc12345" / ".." / ".." / "moje" / "wazne" / "film.mp4"
+    j = gui.Job(str(sneaky), {})
+    assert not j.is_upload() and j.out is None
+    j.drop_upload()
+    assert f.exists()                                                     # folder poza UPLOADS zostaje nietkniety
+    deep = gui.UPLOADS / "abc12345" / "pod" / "film.mp4"                  # tylko UPLOADS/<folder>/plik to upload
+    deep.parent.mkdir()
+    deep.write_bytes(b"x")
+    assert not gui.Job(str(deep), {}).is_upload()
+
+
 def test_purge_old_uploads(tmp_path, monkeypatch):
     import os
     import time

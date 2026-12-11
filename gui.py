@@ -63,7 +63,11 @@ class Job:
         self.out = self._pick_out()
 
     def is_upload(self) -> bool:
-        return UPLOADS in Path(self.path).parents
+        """Tylko plik dokladnie w UPLOADS/<folder>/ (po rozwiazaniu sciezki: '..' ani dowiazania nie wyprowadza poza UPLOADS)."""
+        try:
+            return Path(self.path).resolve().parent.parent == UPLOADS.resolve()
+        except OSError:
+            return False
 
     def _pick_out(self) -> str | None:
         """Wyniki plikow z przegladarki ida do RESULTS; przy tej samej nazwie - do podfolderu, zeby nie nadpisac poprzednich."""
@@ -141,7 +145,7 @@ def add_jobs(paths: list[str], opts: dict) -> list[str]:
     ids = []
     with LOCK:
         for p in paths:
-            pp = Path(p)
+            pp = Path(p).resolve()
             if not pp.is_file():
                 continue
             j = Job(str(pp), opts)

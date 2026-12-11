@@ -10,7 +10,7 @@ Wszystko liczy się na Twoim komputerze: bez chmury, bez kont, bez tokenów.
 ![sherpa-onnx](https://img.shields.io/badge/mówcy-sherpa--onnx-7c5cff?style=flat-square)
 ![GPU](https://img.shields.io/badge/CUDA-RTX-76B900?style=flat-square&logo=nvidia&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-11-0078D4?style=flat-square&logo=windows&logoColor=white)
-![Testy](https://img.shields.io/badge/testy-38%20✓-2ea043?style=flat-square)
+![Testy](https://img.shields.io/badge/testy-39%20✓-2ea043?style=flat-square)
 
 </div>
 
@@ -152,7 +152,7 @@ Wyniki trafiają obok nagrania. Plik wrzucony przez przeglądarkę (bez znanej �
 $env:PYTHONUTF8=1; .venv\Scripts\python.exe -m pytest -q
 ```
 
-38 testów: logika łączenia słów i mówców, formaty czasu, przejście CUDA→CPU, anulowanie oraz bezpieczeństwo serwera (token, `Host`, `Content-Length`, biała lista plików, ucieczka z `<script>`). Test integracyjny na prawdziwym nagraniu uruchamia się, gdy wskażesz klip i wzorzec przez `TSPOL_TEST_CLIP` i `TSPOL_TEST_GOLDEN`. W przeciwnym razie jest pomijany.
+39 testów: logika łączenia słów i mówców, formaty czasu, przejście CUDA→CPU, anulowanie oraz bezpieczeństwo serwera (token, `Host`, `Content-Length`, biała lista plików, ucieczka z `<script>`). Test integracyjny na prawdziwym nagraniu uruchamia się, gdy wskażesz klip i wzorzec przez `TSPOL_TEST_CLIP` i `TSPOL_TEST_GOLDEN`. W przeciwnym razie jest pomijany.
 
 ## Struktura
 
